@@ -1,6 +1,6 @@
 # Ahmed Magdy Asker — Developer Portfolio
 
-A responsive portfolio for Ahmed Magdy, Mobile Engineer, based on the desktop, tablet, and mobile Figma designs. Built with React, TypeScript, Tailwind CSS, and Vinext, with a static export for GitHub Pages.
+A responsive portfolio for Ahmed Magdy Asker, Senior Software Engineer — Full Stack, with original editorial design and CV-grounded content. Built with React, TypeScript, Tailwind CSS, and Vinext, with a static export for GitHub Pages.
 
 ## Run locally
 
@@ -45,7 +45,7 @@ If the site shows the README instead of the portfolio, select GitHub Actions in 
 - Downloaded official Figma assets: `public/figma/`
 - SEO and social metadata: `app/layout.tsx`
 - Downloadable CV: `public/Ahmed_Magdy_Asker_CV.pdf`
-- Social sharing image: `public/og-mobile-engineer.png`
+- Social sharing image: `public/og-full-stack.png`
 
 ## Quality checks
 
