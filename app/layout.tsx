@@ -11,15 +11,15 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://megzaaat.github.io'),
-  title: 'Ahmed Magdy Asker — Mobile Engineer',
+  title: 'Ahmed Magdy Asker — Senior Software Engineer — Full Stack',
   description:
-    'Mobile Engineer with 7+ years of experience in Flutter, Dart, native iOS and Android, mobile architecture, technical leadership, and production delivery.',
+    'Senior Software Engineer with 7+ years of software development experience across web, APIs, native and cross-platform mobile, and engineering leadership in fintech, real estate, and healthcare.',
   keywords: [
     'Ahmed Magdy Asker',
-    'Mobile Engineer',
-    'Senior Flutter Developer',
-    'Mobile Team Lead',
-    'Flutter Developer Egypt',
+    'Senior Software Engineer — Full Stack',
+    'Full Stack Engineer',
+    'React',
+    'Next.js',
     'Dart',
     'iOS',
     'Android',
@@ -30,25 +30,25 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: '/',
-    title: 'Ahmed Magdy Asker — Mobile Engineer',
+    title: 'Ahmed Magdy Asker — Senior Software Engineer — Full Stack',
     description:
-      'iOS and Android engineering, clean architecture, native integrations, leadership, and production delivery.',
+      'Full-stack engineering across web, APIs, and mobile. 7+ years delivering fintech, real estate, and healthcare products.',
     siteName: 'Ahmed Magdy Asker',
     images: [
       {
-        url: '/og-mobile-engineer.png',
+        url: '/og-full-stack.png',
         width: 1200,
         height: 630,
-        alt: 'Ahmed Magdy — Mobile Engineer. Mobile apps built with purpose, for iOS and Android.',
+        alt: 'Ahmed Magdy Asker — Senior Software Engineer — Full Stack. Web, APIs, mobile, and engineering leadership.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ahmed Magdy Asker — Mobile Engineer',
+    title: 'Ahmed Magdy Asker — Senior Software Engineer — Full Stack',
     description:
-      'iOS and Android engineering, clean architecture, native integrations, leadership, and production delivery.',
-    images: ['/og-mobile-engineer.png'],
+      'Full-stack engineering across web, APIs, and mobile. 7+ years delivering fintech, real estate, and healthcare products.',
+    images: ['/og-full-stack.png'],
   },
   robots: { index: true, follow: true },
 };

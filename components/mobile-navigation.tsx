@@ -41,19 +41,14 @@ export function MobileNavigation() {
         <a onClick={close} href="#work">
           Work
         </a>
+        <a onClick={close} href="#experience">
+          Experience
+        </a>
         <a onClick={close} href="#about">
           About
         </a>
-        <a
-          onClick={close}
-          href="https://github.com/megzaaat"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          GitHub ↗
-        </a>
         <a onClick={close} href="#contact">
-          Let’s talk
+          Contact
         </a>
       </nav>
     </div>
