@@ -1,3 +1,4 @@
+/* oxlint-disable next/no-html-link-for-pages -- Native links preserve document navigation in the GitHub Pages export; Vinext beta Link fails on static cross-page navigation. */
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
@@ -8,7 +9,10 @@ export function MobileNavigation() {
   const button = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     function escape(event: KeyboardEvent) {
-      if (event.key === 'Escape') {
+      if (
+        event.key === 'Escape' &&
+        button.current?.getAttribute('aria-expanded') === 'true'
+      ) {
         setOpen(false);
         button.current?.focus();
       }
@@ -38,16 +42,16 @@ export function MobileNavigation() {
         aria-label="Mobile navigation"
         hidden={!open}
       >
-        <a onClick={close} href="#work">
+        <a onClick={close} href="/#work">
           Work
         </a>
-        <a onClick={close} href="#experience">
+        <a onClick={close} href="/#experience">
           Experience
         </a>
-        <a onClick={close} href="#about">
+        <a onClick={close} href="/#about">
           About
         </a>
-        <a onClick={close} href="#contact">
+        <a onClick={close} href="/#contact">
           Contact
         </a>
       </nav>

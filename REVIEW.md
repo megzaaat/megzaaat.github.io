@@ -1,22 +1,33 @@
-# Portfolio redesign review
+# Axevia-informed portfolio redesign
 
-Positions Ahmed Magdy Asker as Senior Software Engineer — Full Stack using both pages of the supplied CV. Original ivory, ink, and teal editorial design, responsive project stories, exact employment timeline, skills, education, languages, and contact details. React/TypeScript/Tailwind/Vinext and the GitHub Pages workflow remain unchanged.
+A complete visual redesign of the merged portfolio: charcoal and ice blue, locally bundled condensed display type, a large layered portrait hero, full-width project stages, an indexed work section, four static case-study pages, a technical experience timeline, skills, education, and a bold contact section.
+
+## Design audit
+
+The rendered Axevia demo was accessible on this attempt. Reviewed Particles/Immersive, CRT, Globe, and Orbit; desktop and phone project index; Studio Portfolio and Commerce Platform case-study pages. The [audit](docs/redesign/DESIGN-AUDIT.md) records observations and their implementation. All portfolio code, graphic compositions, and copy are original and use Ahmed’s own existing assets.
+
+## Content
+
+Both CV pages were rechecked. Exact role titles, dates, locations, contract detail, skills, education, languages, email, and phones are retained in `lib/portfolio.ts` and the contact section. The attached CV already matched the repository copy from PR #8; it was recopied and byte-verified rather than changed unnecessarily. Its public download URL is unchanged.
+
+Fashion Frame’s CV entry describes the product but does not document individual technical ownership; its case study is explicitly “Project focus.” No invented responsibilities or metrics. Gold Era screenshots are excluded from Dahab Zaman because they display another brand. Fashion Frame and Dahab use their existing app icons and original CSS visual compositions; Skyloov and Ryalto each use all three existing product screenshots.
 
 ## Validation
 
-- `npm ci`, `npm run lint`, `npm run build`, `npx tsc --noEmit`, and `git diff --check` passed.
-- Production static export confirmed in `dist/client/`.
-- Downloaded the CV from the local production HTTP server: exact byte match to the attached source, two pages. Public URL remains `/Ahmed_Magdy_Asker_CV.pdf`.
-- Browser review at 1440px desktop, 820px tablet, and 390px phone; no horizontal overflow at phone/tablet widths. Reviewed full-page layouts and visible keyboard focus. Mobile menu opens, closes with Escape, and returns focus to its toggle. Internal navigation targets resolve.
-- Reduced-motion CSS audited: smooth scrolling, transitions, and animation disabled. All content renders statically with no reveal gates. OS preference emulation was not available in the browser tool.
-- Main text palette contrast ratios: muted text 5.73:1; teal on ivory 5.61:1; experience text 9.18:1; contact text 11.36:1.
-- Product websites returned HTTP 200 and matching page titles: Fashion Frame (`app.fashionframe.ai`, from the CV), Dahab Zaman, Skyloov, and Ryalto. GitHub profile matched Ahmed Magdy. Email and both phone numbers match the CV; mail/tel delivery was not initiated.
-- Metadata, social image (1200 × 630), and current site copy updated. Accurate historical React Native title retained.
+- `npm run lint`, `npm run build`, `npx tsc --noEmit`, and `git diff --check` passed.
+- The build exports the homepage and all four case-study HTML documents to `dist/client/`.
+- `scripts/verify-static.mjs` is part of `npm run build`: it fails on a missing page, local asset/link, internal anchor, identity, social preview, CV, or display font. This guards against the beta exporter silently skipping subpages.
+- Browser review: 1440px desktop, 820px tablet, and 390px phone. Reviewed heroes, cinematic project stages, case-study facts, gallery, and next/return navigation. No horizontal overflow at tested widths. All four case studies render with the correct titles.
+- Keyboard checks: mobile menu opens, Escape closes and returns visible focus to its toggle, skip link focuses `main`, and case-study/back navigation works. Final fresh browser check has no console errors.
+- Main text palette ratios: muted text 8.46:1, accent 12.38:1, contact footer text 5.99:1, experience descriptions 9.50:1.
+- Reduced-motion CSS disables smooth scrolling, hover transitions, animation, and view-transition animation. All content is in static HTML with no reveal gates. Browser preference emulation was unavailable, so this was checked through CSS and exported-content review rather than claiming an emulated visual run.
+- Public product destinations all returned HTTP 200 with matching product titles: `app.fashionframe.ai`, `dahabzaman.eg`, `www.skyloov.com`, `www.ryaltogroup.com`. Email/phone/LinkedIn/GitHub match the CV. LinkedIn previously presented a verification challenge; no claim of independent profile inspection.
+- The built PDF is an exact byte match to the attached two-page source. A production HTTP download is also checked against it.
+- Metadata/social card refreshed; new case-study metadata and sitemap entries added.
+- Before-and-after desktop and phone screenshots, project screenshots, and case-study screenshots are committed under `docs/redesign/` and embedded in the PR.
 
-## Evidence limits
+## Static host compatibility
 
-- Axevia direct demo and ThemeForest preview remained behind browser verification; desktop/mobile design research could not be completed. No theme code or assets were used.
-- LinkedIn returned a verification challenge. Its URL matches the CV, but the profile could not be independently inspected.
-- Existing `public/apps/gold-era/` screenshots visibly identify Gold Era; excluded from Dahab Zaman presentation. Dahab uses its existing official icon with original typographic artwork. No Fashion Frame screenshots existed; its existing icon and original artwork are used.
-- The CV lists Fashion Frame and describes features, but does not identify Ahmed's individual technical contribution. The case study uses “Project focus” instead of inventing responsibilities.
-- Existing App Store links were omitted rather than publishing unverified store listings. Project websites provide verified destinations.
+The React, TypeScript, Tailwind CSS, and Vinext versions are unchanged, as is `.github/workflows/deploy.yml`. The workflow still deploys `dist/client/` when merged to `main`.
+
+Vinext beta returns a 308 redirect while prerendering non-root routes with `trailingSlash: true`. `trailingSlash: false` produces explicit `/work/<project>.html` documents. Native anchors navigate those files and avoid the beta `next/link` static-navigation runtime error observed during testing. Three narrow lint suppressions cover intentional document-navigation links; normal accessibility and other lint checks remain active. Browser view transitions enhance document navigation where supported; other browsers perform ordinary navigation.
