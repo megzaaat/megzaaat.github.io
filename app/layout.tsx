@@ -11,12 +11,12 @@ const manrope = Manrope({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://megzaaat.github.io'),
-  title: 'Ahmed Magdy Asker — Senior Software Engineer — Full Stack',
+  title: 'Ahmed Magdy Asker — Senior Software Engineer, Full Stack',
   description:
     'Senior Software Engineer with 7+ years of software development experience across web, APIs, native and cross-platform mobile, and engineering leadership in fintech, real estate, and healthcare.',
   keywords: [
     'Ahmed Magdy Asker',
-    'Senior Software Engineer — Full Stack',
+    'Senior Software Engineer, Full Stack',
     'Full Stack Engineer',
     'React',
     'Next.js',
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     url: '/',
-    title: 'Ahmed Magdy Asker — Senior Software Engineer — Full Stack',
+    title: 'Ahmed Magdy Asker — Senior Software Engineer, Full Stack',
     description:
       'Full-stack engineering across web, APIs, and mobile. 7+ years delivering fintech, real estate, and healthcare products.',
     siteName: 'Ahmed Magdy Asker',
@@ -39,13 +39,13 @@ export const metadata: Metadata = {
         url: '/og-full-stack.png',
         width: 1200,
         height: 630,
-        alt: 'Ahmed Magdy Asker — Senior Software Engineer — Full Stack. Web, APIs, mobile, and engineering leadership.',
+        alt: 'Ahmed Magdy Asker — Senior Software Engineer, Full Stack. Web, APIs, mobile, and engineering leadership.',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ahmed Magdy Asker — Senior Software Engineer — Full Stack',
+    title: 'Ahmed Magdy Asker — Senior Software Engineer, Full Stack',
     description:
       'Full-stack engineering across web, APIs, and mobile. 7+ years delivering fintech, real estate, and healthcare products.',
     images: ['/og-full-stack.png'],
